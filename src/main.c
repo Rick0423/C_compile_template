@@ -1,5 +1,6 @@
 //////////////////////////////////////////////////////////////////////////////////
 // Author:          Mingxuan Li, Zhantong Zhu
+// Modified by:     Renati Tuerhong
 // Acknowledgement: Cursor + Claude
 // Description:     C Code Template for RISC-V
 //////////////////////////////////////////////////////////////////////////////////
@@ -75,6 +76,17 @@ int main() {
   uint64_t* mem_base = (uint64_t*)0x80001000;
   *(mem_base + 0) = (uint64_t)0xb6acad2abb260109;
   *(mem_base + 1) = (uint64_t)0x11752c63ab69c863;
+
+  //Float Operation
+  float* in_addr_1  = (float*)0x80001000;
+  float* in_addr_2  = (float*)0x80002000;
+  float* out_addr_f = (float*)0x80003000;
+
+  float x1 = *in_addr_1;  
+  float x2 = *in_addr_2;  			    
+  float result = x1 + x2;
+
+  *out_addr_f = result;
 
   // function call
   init_uart(10000000, 115200);
